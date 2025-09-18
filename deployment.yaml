@@ -1,0 +1,23 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-kube-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-kube
+  template:
+    metadata:
+      labels:
+        app: test-kube
+    spec:
+      containers:
+        - name: test-kube-container
+          image: image:tag
+          ports:
+            - containerPort: 4005 # Or whatever port your application listens on
+          envFrom:
+            - configMapRef:
+                name: test-kube-config

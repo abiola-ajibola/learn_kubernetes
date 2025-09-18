@@ -1,0 +1,13 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: test-kube-service
+spec:
+  selector:
+    app: test-kube
+  ports:
+    - protocol: TCP
+      port: 4005 # The port the service will listen on
+      targetPort: 4005 # The port your container is listening on
+  type: LoadBalancer # For local testing, this will expose the app on a localhost port.
